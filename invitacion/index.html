@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome para iconos bonitos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!--ICONO PARA LA PAGINA-->
+    <link rel="icon" type="image/png" href="icono.png">
+    <title>✨ ¡La Gran Revelación! ✨</title>
+</head>
+
+<body>
+    <!-- ANIMALES FLOTANTES EN EL FONDO -->
+    <div class="floating-animals" id="floatingAnimals"></div>
+
+    <div class="container">
+        <div class="invitation-card">
+            <!-- BOTÓN DE MÚSICA FLOTANTE (ARRIBA) -->
+            <div class="music-player">
+                <button id="musicButton" class="music-btn" onclick="toggleMusic()">
+                    <span class="music-icon">🔊</span>
+                    <span class="music-text">🎵 Música de fondo</span>
+                </button>
+                <div class="volume-control">
+                    <span>🔈</span>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" onchange="changeVolume(this.value)">
+                    <span>🔊</span>
+                </div>
+            </div>
+
+            <!-- AUDIOS OCULTOS -->
+            <audio id="fondoAudio" loop>
+                <source src="audios/fondo.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <audio id="ninaAudio">
+                <source src="audios/nina.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+            <audio id="ninoAudio">
+                <source src="nothing_else_matters.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio HTML5.
+            </audio>
+
+            <!-- BANDERÍN SUPERIOR CON LUCES -->
+            <div class="banner-flags">
+                <span>✨</span>
+                <span>🎉</span>
+                <span>👶</span>
+                <span>✨</span>
+                <span>🎊</span>
+                <span>🤱</span>
+                <span>✨</span>
+                <span>🍼</span>
+                <span>🧸</span>
+                <span>✨</span>
+            </div>
+
+            <!-- TÍTULO PRINCIPAL -->
+            <div class="header">
+                <div class="baby-icons">
+                    <span class="icon">❓</span>
+                    <span class="icon">💝</span>
+                    <span class="icon">❓</span>
+                </div>
+
+                <h1 class="title">
+                    <span class="glow">✨</span> ¿NIÑO <span class="heart">💕</span> NIÑA? <span class="glow">✨</span>
+                </h1>
+                <p class="subtitle">🎯 LA GRAN REVELACIÓN ESTÁ CADA VEZ MÁS CERCA 🎯</p>
+
+                <!-- CONTADOR -->
+                <div class="countdown-container">
+                    <h3 class="countdown-title">⏰ TIEMPO PARA LA SORPRESA ⏰</h3>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Días</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Horas</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">Min</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">Seg</span>
+                        </div>
+                    </div>
+                    <div class="countdown-message">
+                        <span class="sparkle">✨</span> 1 MES DE PURA EMOCIÓN <span class="sparkle">✨</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN DEL EVENTO -->
+            <div class="event-info">
+                <div class="info-item">
+                    <span class="info-icon">📅</span>
+                    <div class="info-text">
+                        <h3>📆 FECHA</h3>
+                        <p class="highlight-text">¡Sábado 30 de Marzo, 2026!</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">⏰</span>
+                    <div class="info-text">
+                        <h3>⏱️ HORA</h3>
+                        <p class="highlight-text">2:00 PM - ¡Puntualidad!</p>
+                    </div>
+                </div>
+
+                <div class="info-item location-item">
+                    <span class="info-icon"></span>
+                    <div class="info-text">
+                        <h3>🏠 UBICACIÓN</h3>
+                        <p class="location-title">🗺️ Los esperamos en la siguiente dirección 🗺️</p>
+                        <p class="address">🎉 Esperamos contar con su presencia 🥳</p>
+
+                        <!-- MAPA INTERACTIVO -->
+                        <div class="interactive-map">
+                            <div class="map-pin pulse-pin">📍</div>
+                            <div class="map-route">
+                                <span>⬇️</span>
+                                <span>⬇️</span>
+                                <span>⬇️</span>
+                            </div>
+                            <div class="map-house bounce-house">🏠</div>
+                        </div>
+
+                        <div class="map-container">
+                            <!-- MAPA EMBEBIDO CON COORDENADAS -->
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.137609801746!2d-99.03619892422719!3d19.308757781943557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce02ef888cff9f%3A0xfd1db592227c06f2!2sEstacion%20Pino%20Su%C3%A1rez%20MZ77%20LT20%2C%20La%20Estaci%C3%B3n%2C%20Tl%C3%A1huac%2C%2013319%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1710000000000!5m2!1ses!2smx"
+                                class="google-map" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+
+                            <!-- NOTA DE UBICACIÓN -->
+                            <div class="location-note">
+                                <span class="note-icon">🚇</span>
+                                <span class="note-text">A 10 minutos del Metro Nopalera - ¡No te pierdes!</span>
+                            </div>
+
+                            <!-- BOTONES DE ACCIÓN -->
+                            <div class="map-actions">
+                                <a href="https://maps.app.goo.gl/JgYvTy5NYEGnZjg57" target="_blank" class="map-button">
+                                    <span>🗺️</span> ABRIR EN GOOGLE MAPS <span>🗺️</span>
+                                </a>
+                                <button class="map-button directions-btn" onclick="getDirections()">
+                                    <span>📍</span> CÓMO LLEGAR <span>📍</span>
+                                </button>
+                            </div>
+
+                            <!-- DIRECCIÓN PARA COPIAR -->
+                            <div class="address-badge">
+                                <div class="address-content">
+                                    <span class="pin">📍</span>
+                                    <span class="full-address">Estacion Pino Suárez MZ77 LT20, La Estación, Tláhuac, 13319 CDMX</span>
+                                </div>
+                                <button class="copy-btn" onclick="copyAddress()" title="Copiar dirección">
+                                    📋 COPIAR
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- INDICACIONES -->
+                        <div class="directions-box">
+                            <span class="direction-icon">🔎🔍</span>
+                            <p class="direction-text">Fachada verde con zagúan dorado, estamos en esquina con la panadería El Marqués</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SECCIÓN DE VOTACIÓN ========== -->
+            <div class="voting-section">
+                <div class="voting-header-modern">
+                    <h2 class="voting-title-modern">
+                        <span class="title-icon">📊</span>
+                        LA GENTE ESTÁ DICIENDO
+                        <span class="title-icon">📊</span>
+                    </h2>
+                    <p class="voting-subtitle">¿Tú qué crees que será?</p>
+                </div>
+
+                <!-- VOTACIÓN EN TARJETAS MODERNAS -->
+                <div class="voting-container-modern">
+                    <!-- Tarjeta NIÑA -->
+                    <div class="vote-card-modern girl-card-modern" id="voteGirlCard">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon">👧</div>
+                            <h3 class="card-title">¡ES NIÑA!</h3>
+
+                            <div class="stats-container">
+                                <div class="stat-number girl-number" id="girlCountModern">0</div>
+                                <div class="stat-label">VOTOS</div>
+
+                                <!-- Barra de progreso -->
+                                <div class="stat-bar">
+                                    <div class="bar-fill girl-fill" id="girlBarFill" style="width: 50%"></div>
+                                </div>
+
+                                <div class="stat-percentage">
+                                    <span class="percentage-number" id="girlPercentageModern">50</span>
+                                    <span class="percentage-symbol">%</span>
+                                </div>
+                            </div>
+
+                            <button class="vote-button-modern girl-button" onclick="handleVoteModern('girl')">
+                                <span>🌸</span>
+                                VOTAR POR NIÑA
+                                <span>🌸</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta NIÑO -->
+                    <div class="vote-card-modern boy-card-modern" id="voteBoyCard">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon">👦</div>
+                            <h3 class="card-title">¡ES NIÑO!</h3>
+
+                            <div class="stats-container">
+                                <div class="stat-number boy-number" id="boyCountModern">0</div>
+                                <div class="stat-label">VOTOS</div>
+
+                                <!-- Barra de progreso -->
+                                <div class="stat-bar">
+                                    <div class="bar-fill boy-fill" id="boyBarFill" style="width: 50%"></div>
+                                </div>
+
+                                <div class="stat-percentage">
+                                    <span class="percentage-number" id="boyPercentageModern">50</span>
+                                    <span class="percentage-symbol">%</span>
+                                </div>
+                            </div>
+
+                            <button class="vote-button-modern boy-button" onclick="handleVoteModern('boy')">
+                                <span>💙</span>
+                                VOTAR POR NIÑO
+                                <span>💙</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de totales elegante -->
+                <div class="total-stats-modern">
+                    <div class="total-item">
+                        <span class="total-label">PARTICIPACIÓN</span>
+                        <span class="total-number" id="totalVotesModern">0</span>
+                        <span class="total-unit">VOTOS</span>
+                    </div>
+                    <div class="total-divider"></div>
+                    <div class="total-item">
+                        <span class="total-label">ÚLTIMO VOTO</span>
+                        <span class="total-message" id="lastVoteModern">🌟 ¡Sé el primero!</span>
+                    </div>
+                </div>
+
+                <!-- Contenedor para últimos votantes -->
+                <div class="recent-voters">
+                    <h3 class="recent-voters-title">🗳️ ÚLTIMOS VOTANTES</h3>
+                    <div id="recentVotersList" class="recent-voters-list">
+                        <div class="voter-item">Esperando votos...</div>
+                    </div>
+                </div>
+
+                <!-- Mensaje de emoción -->
+                <div class="excitement-message">
+                    <div class="message-bubble">
+                        <span class="bubble-emoji">✨</span>
+                        <p class="bubble-text">¡La emoción nos invade! Pronto sabremos si es niño o niña</p>
+                        <span class="bubble-emoji">✨</span>
+                    </div>
+                    <div class="floating-hearts">
+                        <span>💖</span>
+                        <span>💙</span>
+                        <span>💖</span>
+                    </div>
+                </div>
+                <!-- Contenedor para mensajes de predicción (aparece después de votar) -->
+                <div id="predictionMessageContainer"></div>
+            </div>
+
+            <!-- SECCIÓN "TOCA Y PARTICIPA" -->
+            <div class="surprise-section">
+                <h2 class="section-title">
+                    <span class="rainbow-text">🌈 ¡TOCA, PARTICIPA Y ESCUCHA! 🌈</span>
+                </h2>
+                <br>
+                <div class="gender-hint">
+                    <div class="hint-box pink-hint" id="girlBtn">
+                        <span class="hint-emoji">👧</span>
+                        <span class="hint-text">SI CREES QUE SERÁ NIÑA</span>
+                        <div class="hint-subtext">¡Traerás toallitas!</div>
+                    </div>
+
+                    <div class="hint-divider">
+                        <span class="sparkle-divider">🎀</span>
+                        <span class="sparkle-divider">✨</span>
+                        <span class="sparkle-divider">🚗</span>
+                    </div>
+
+                    <div class="hint-box blue-hint" id="boyBtn">
+                        <span class="hint-emoji">👦</span>
+                        <span class="hint-text">SI CREES QUE SERÁ NIÑO</span>
+                        <div class="hint-subtext">¡Traerás pañales!</div>
+                    </div>
+                </div>
+
+                <!-- BOTÓN PARA DETENER AUDIO -->
+                <div class="stop-audio-container">
+                    <button class="stop-audio-btn" onclick="detenerAudioGenero()">
+                        <span class="stop-icon">⏹️</span>
+                        DETENER CANCIÓN
+                        <span class="stop-icon">🔇</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DETALLES ADICIONALES -->
+            <div class="details">
+                <div class="detail-badge">
+                    <span class="badge-icon">🎈</span>
+                    <p>Globos y diversión</p>
+                </div>
+                <div class="detail-badge">
+                    <span class="badge-icon">🎵</span>
+                    <p>Música</p>
+                </div>
+                <div class="detail-badge">
+                    <span class="badge-icon">📸</span>
+                    <p>Fotos</p>
+                </div>
+                <div class="detail-badge">
+                    <span class="badge-icon">🎮</span>
+                    <p>Juegos y sorpresas</p>
+                </div>
+            </div>
+            <br>
+            <!-- BOTONES DE CONFIRMACIÓN POR WHATSAPP -->
+            <div class="rsvp-section">
+                <div class="whatsapp-buttons-container">
+                    <button class="whatsapp-button papa-button" onclick="confirmarAsistencia('papa')">
+                        <span class="whatsapp-icon">📱</span>
+                        CONFIRMAR A PAPÁ
+                        <span class="whatsapp-icon">🎸</span>
+                    </button>
+                    
+                    <button class="whatsapp-button mama-button" onclick="confirmarAsistencia('mama')">
+                        <span class="whatsapp-icon">📱</span>
+                        CONFIRMAR A MAMÁ
+                        <span class="whatsapp-icon">🌼</span>
+                    </button>
+                </div>
+                <center>
+                <p class="rsvp-date">⭐ Confirma antes del 25 de Marzo ⭐</p>
+                </center>
+            </div>
+
+            <!-- MENSAJE DE LOS PADRES -->
+            <div class="parents-message">
+                <div class="parents-animals">
+                    <span>✨</span>
+                    <span>💕</span>
+                    <span>✨</span>
+                </div>
+                <p class="message-text">Con todo nuestro cariño, los esperamos, atentamente los papás:</p>
+                <p class="parents-names">Rubí 💎 & Luis 🎮</p>
+                <p class="baby-coming">🌟 ¡La emoción nos invade! 🌟</p>
+            </div>
+
+            <!-- DECORACIÓN INFERIOR -->
+            <div class="bottom-decoration">
+                <div class="dot pink-dot"></div>
+                <div class="dot blue-dot"></div>
+                <div class="dot gold-dot"></div>
+                <div class="dot pink-dot"></div>
+                <div class="dot blue-dot"></div>
+                <div class="dot gold-dot"></div>
+                <div class="dot pink-dot"></div>
+                <div class="dot blue-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <!-- Tu script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
